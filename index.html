@@ -3,318 +3,830 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apoeinhorn | Links</title>
+    <title>Apoeinhorn // 3D Creator Portal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        [data-theme="swiss"] {
-            --bg-page: #F7F7F5; --bg-glow-1: rgba(0,0,0,0.02); --bg-glow-2: rgba(99,102,241,0.04);
-            --card-bg: #FFFFFF; --card-bg-subtle: #F0F0EC; --card-hover: #FFFFFF;
-            --border-hairline: rgba(17,17,17,0.08); --border-strong: rgba(17,17,17,0.16);
-            --text-primary: #111111; --text-secondary: #555552; --text-muted: #8E8E89;
-            --accent-bg: #111111; --accent-fg: #FFFFFF;
-            --shadow-bento: 0 1px 2px rgba(0,0,0,0.03), 0 8px 24px -6px rgba(0,0,0,0.05);
-            --shadow-bento-hover: 0 12px 32px -6px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.04);
-            --backdrop: none;
+        /* ==========================================================================
+           1. CYBER-THEMES & CSS VARIABLEN
+           ========================================================================== */
+        :root,
+        body[data-theme="cyber-neon"] {
+            --bg-deep: #04060D;
+            --primary: #00F0FF;
+            --primary-rgb: 0, 240, 255;
+            --secondary: #FF007F;
+            --secondary-rgb: 255, 0, 127;
+            --accent-glow: rgba(0, 240, 255, 0.35);
+            --surface-glass: rgba(10, 15, 30, 0.68);
+            --surface-glass-strong: rgba(8, 12, 24, 0.88);
+            --border-subtle: rgba(0, 240, 255, 0.22);
+            --border-glow: rgba(0, 240, 255, 0.55);
+            --text-main: #F4F8FF;
+            --text-muted: #93A5C6;
+            --grid-color: rgba(0, 240, 255, 0.24);
+            --card-shadow: 0 22px 55px -15px rgba(0, 0, 0, 0.85), 0 0 28px -8px rgba(0, 240, 255, 0.22);
         }
-        [data-theme="carbon"] {
-            --bg-page: #0A0A0C; --bg-glow-1: rgba(255,255,255,0.03); --bg-glow-2: rgba(161,161,170,0.03);
-            --card-bg: #141418; --card-bg-subtle: #1B1B20; --card-hover: #19191E;
-            --border-hairline: rgba(255,255,255,0.08); --border-strong: rgba(255,255,255,0.18);
-            --text-primary: #F5F5F7; --text-secondary: #A1A1AA; --text-muted: #63636E;
-            --accent-bg: #FFFFFF; --accent-fg: #0A0A0C;
-            --shadow-bento: 0 1px 0 0 rgba(255,255,255,0.04) inset, 0 10px 30px -8px rgba(0,0,0,0.65);
-            --shadow-bento-hover: 0 1px 0 0 rgba(255,255,255,0.09) inset, 0 18px 38px -8px rgba(0,0,0,0.8);
-            --backdrop: none;
+
+        body[data-theme="solar-gold"] {
+            --bg-deep: #0B0804;
+            --primary: #FFD700;
+            --primary-rgb: 255, 215, 0;
+            --secondary: #FF5500;
+            --secondary-rgb: 255, 85, 0;
+            --accent-glow: rgba(255, 215, 0, 0.35);
+            --surface-glass: rgba(24, 17, 8, 0.72);
+            --surface-glass-strong: rgba(18, 12, 6, 0.9);
+            --border-subtle: rgba(255, 215, 0, 0.24);
+            --border-glow: rgba(255, 215, 0, 0.58);
+            --text-main: #FFFBF0;
+            --text-muted: #C8B48A;
+            --grid-color: rgba(255, 190, 0, 0.22);
+            --card-shadow: 0 22px 55px -15px rgba(0, 0, 0, 0.88), 0 0 28px -8px rgba(255, 215, 0, 0.22);
         }
-        [data-theme="midnight"] {
-            --bg-page: #080C18; --bg-glow-1: rgba(56,189,248,0.16); --bg-glow-2: rgba(129,140,248,0.16);
-            --card-bg: rgba(17,25,48,0.62); --card-bg-subtle: rgba(26,38,72,0.65); --card-hover: rgba(23,34,64,0.82);
-            --border-hairline: rgba(186,230,253,0.11); --border-strong: rgba(186,230,253,0.24);
-            --text-primary: #F8FAFC; --text-secondary: #94A3B8; --text-muted: #64748B;
-            --accent-bg: #38BDF8; --accent-fg: #06101F;
-            --shadow-bento: 0 12px 32px -6px rgba(2,6,23,0.6);
-            --shadow-bento-hover: 0 18px 40px -6px rgba(14,165,233,0.16);
-            --backdrop: blur(20px);
+
+        body[data-theme="matrix-emerald"] {
+            --bg-deep: #020A06;
+            --primary: #00FF88;
+            --primary-rgb: 0, 255, 136;
+            --secondary: #00B8FF;
+            --secondary-rgb: 0, 184, 255;
+            --accent-glow: rgba(0, 255, 136, 0.34);
+            --surface-glass: rgba(6, 22, 14, 0.72);
+            --surface-glass-strong: rgba(4, 16, 10, 0.9);
+            --border-subtle: rgba(0, 255, 136, 0.24);
+            --border-glow: rgba(0, 255, 136, 0.56);
+            --text-main: #EEFFF6;
+            --text-muted: #84B89E;
+            --grid-color: rgba(0, 255, 136, 0.22);
+            --card-shadow: 0 22px 55px -15px rgba(0, 0, 0, 0.88), 0 0 28px -8px rgba(0, 255, 136, 0.22);
         }
-        [data-theme="sand"] {
-            --bg-page: #F3EFEA; --bg-glow-1: rgba(194,89,63,0.06); --bg-glow-2: rgba(120,90,70,0.05);
-            --card-bg: #FAF8F5; --card-bg-subtle: #EDE6DD; --card-hover: #FFFFFF;
-            --border-hairline: rgba(44,34,28,0.09); --border-strong: rgba(44,34,28,0.18);
-            --text-primary: #231C18; --text-secondary: #685A50; --text-muted: #9B8C80;
-            --accent-bg: #C2593F; --accent-fg: #FFFFFF;
-            --shadow-bento: 0 2px 8px rgba(35,28,24,0.03), 0 10px 24px -6px rgba(35,28,24,0.06);
-            --shadow-bento-hover: 0 14px 30px -6px rgba(35,28,24,0.11);
-            --backdrop: none;
+
+        body[data-theme="hyper-violet"] {
+            --bg-deep: #080412;
+            --primary: #C048FF;
+            --primary-rgb: 192, 72, 255;
+            --secondary: #00F0FF;
+            --secondary-rgb: 0, 240, 255;
+            --accent-glow: rgba(192, 72, 255, 0.36);
+            --surface-glass: rgba(18, 10, 34, 0.72);
+            --surface-glass-strong: rgba(13, 7, 26, 0.9);
+            --border-subtle: rgba(192, 72, 255, 0.26);
+            --border-glow: rgba(192, 72, 255, 0.58);
+            --text-main: #F9F2FF;
+            --text-muted: #B098CC;
+            --grid-color: rgba(192, 72, 255, 0.24);
+            --card-shadow: 0 22px 55px -15px rgba(0, 0, 0, 0.88), 0 0 28px -8px rgba(192, 72, 255, 0.25);
         }
-        body { font-family: 'Inter', sans-serif; background-color: var(--bg-page); color: var(--text-primary); }
-        h1, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; letter-spacing: -0.025em; }
-        .page-ambient {
-            position: fixed; inset: 0; pointer-events: none; z-index: -1;
-            background: radial-gradient(circle at 15% 10%, var(--bg-glow-1) 0%, transparent 48%),
-                        radial-gradient(circle at 85% 80%, var(--bg-glow-2) 0%, transparent 50%);
+
+        /* ==========================================================================
+           2. BASE TYPOGRAPHY & FULLSCREEN CANVAS LAYERS
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
         }
-        .bento-tile {
-            background: var(--card-bg); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-bento);
-            backdrop-filter: var(--backdrop); -webkit-backdrop-filter: var(--backdrop); border-radius: 26px;
-            transition: transform 0.28s cubic-bezier(0.16,1,0.3,1), box-shadow 0.28s cubic-bezier(0.16,1,0.3,1), border-color 0.25s ease, background-color 0.25s ease;
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.3s ease;
         }
-        .bento-link-tile:hover { transform: translateY(-3px); background: var(--card-hover); border-color: var(--border-strong); box-shadow: var(--shadow-bento-hover); }
-        .bento-pill { background: var(--card-bg-subtle); border: 1px solid var(--border-hairline); color: var(--text-primary); }
-        @keyframes tileReveal { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        .animate-tile { animation: tileReveal 0.34s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-        @keyframes pulseRing { 0% { transform: scale(0.9); opacity: 0.85; } 70% { transform: scale(1.7); opacity: 0; } 100% { transform: scale(1.7); opacity: 0; } }
-        .status-ping { animation: pulseRing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+        .font-cyber {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .font-mono-hud {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        #cyberCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #fxBurstCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 60;
+            pointer-events: none;
+        }
+
+        .scanline-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 3px,
+                rgba(0, 0, 0, 0.16) 4px
+            );
+            opacity: 0.45;
+        }
+
+        .vignette-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 35%, transparent 35%, rgba(0, 0, 0, 0.72) 100%);
+        }
+
+        /* ==========================================================================
+           3. GLASSMORPHISM, HOLO-FOIL & 3D TILT SHADER
+           ========================================================================== */
+        @property --border-angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+
+        @keyframes spinBorderBeam {
+            0% { --border-angle: 0deg; }
+            100% { --border-angle: 360deg; }
+        }
+
+        @keyframes tileGlitchJitter {
+            0%, 100% { transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translate(0, 0); }
+            25% { transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translate(-2px, 1px); }
+            50% { transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translate(2px, -1px); }
+            75% { transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translate(-1px, -2px); }
+        }
+
+        @keyframes plasmaBreathe {
+            0%, 100% { box-shadow: 0 22px 55px -15px rgba(0,0,0,0.9), 0 0 24px -4px rgba(var(--tile-rgb), 0.35), inset 0 0 18px rgba(var(--tile-rgb), 0.14); }
+            50% { box-shadow: 0 28px 65px -12px rgba(0,0,0,0.95), 0 0 42px 2px rgba(var(--tile-rgb), 0.65), inset 0 0 28px rgba(var(--tile-rgb), 0.28); }
+        }
+
+        .hud-glass {
+            background: var(--surface-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--card-shadow);
+        }
+
+        .hud-glass-strong {
+            background: var(--surface-glass-strong);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--border-glow);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* 3D Hologramm-Karte mit Tilt-Perspektive & Plattform-Energie */
+        .holo-card {
+            --rx: 0deg;
+            --ry: 0deg;
+            --mx: 50%;
+            --my: 50%;
+            --holo-opacity: 0;
+            --tile-color: var(--primary);
+            --tile-rgb: var(--primary-rgb);
+            --border-angle: 0deg;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+            transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+            will-change: transform;
+        }
+
+        .holo-card:hover {
+            border-color: var(--tile-color);
+            box-shadow:
+                0 28px 65px -15px rgba(0, 0, 0, 0.92),
+                0 0 38px -2px rgba(var(--tile-rgb), 0.48),
+                inset 0 0 24px rgba(var(--tile-rgb), 0.16);
+        }
+
+        /* Umlaufender Conic-Gradient Energie-Rahmen beim Hover */
+        .tile-energy-border {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.5px;
+            pointer-events: none;
+            z-index: 4;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            background: conic-gradient(
+                from var(--border-angle),
+                transparent 0deg,
+                var(--tile-color) 70deg,
+                #ffffff 110deg,
+                var(--secondary) 160deg,
+                transparent 230deg,
+                transparent 360deg
+            );
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: spinBorderBeam 2.6s linear infinite;
+        }
+
+        .holo-card:hover .tile-energy-border {
+            opacity: 1;
+        }
+
+        /* Laserartiges Cursor-Spotlight auf jeder Kachel */
+        .tile-laser-spot {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            z-index: 1;
+            opacity: var(--holo-opacity);
+            transition: opacity 0.2s ease;
+            background: radial-gradient(
+                circle 190px at var(--mx) var(--my),
+                rgba(var(--tile-rgb), 0.32),
+                rgba(var(--tile-rgb), 0.1) 45%,
+                transparent 75%
+            );
+        }
+
+        /* Holografischer Glanz-Sweep (Lichtstreifen beim Hover) */
+        .tile-glint-sweep {
+            position: absolute;
+            top: -20%;
+            left: -130%;
+            width: 75%;
+            height: 140%;
+            pointer-events: none;
+            z-index: 3;
+            transform: skewX(-24deg);
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.06) 35%,
+                rgba(255, 255, 255, 0.42) 50%,
+                rgba(var(--tile-rgb), 0.28) 65%,
+                transparent 100%
+            );
+            transition: left 0.65s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .holo-card:hover .tile-glint-sweep {
+            left: 165%;
+        }
+
+        /* Regenbogen-Holo-Foil-Lichtreflexion beim Bewegen */
+        .holo-foil {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            z-index: 2;
+            opacity: var(--holo-opacity);
+            transition: opacity 0.25s ease;
+            mix-blend-mode: color-dodge;
+            background:
+                radial-gradient(
+                    circle 260px at var(--mx) var(--my),
+                    rgba(255, 255, 255, 0.4),
+                    rgba(var(--tile-rgb), 0.28) 35%,
+                    rgba(var(--secondary-rgb), 0.22) 65%,
+                    transparent 85%
+                ),
+                linear-gradient(
+                    115deg,
+                    transparent 20%,
+                    rgba(0, 240, 255, 0.2) 36%,
+                    rgba(255, 0, 128, 0.2) 50%,
+                    rgba(255, 215, 0, 0.2) 64%,
+                    transparent 80%
+                );
+        }
+
+        /* Magnetic 3D Icon-Pop */
+        .tile-icon-3d {
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+            transform: translateZ(18px) scale(1);
+        }
+
+        .holo-card:hover .tile-icon-3d {
+            transform: translateZ(34px) scale(1.13) rotate(-4deg);
+            box-shadow: 0 0 26px rgba(var(--tile-rgb), 0.65), inset 0 0 12px rgba(var(--tile-rgb), 0.35) !important;
+        }
+
+        /* 4 Umschaltbare Kachel-Effekt-Modi */
+        body[data-card-fx="plasma-pulse"] .holo-card:hover {
+            animation: plasmaBreathe 1.4s ease-in-out infinite;
+        }
+
+        body[data-card-fx="glitch-matrix"] .holo-card:hover {
+            animation: tileGlitchJitter 0.28s steps(2, end) 2;
+            border-color: #00FF88;
+        }
+
+        body[data-card-fx="hyper-flare"] .holo-card {
+            box-shadow: 0 18px 45px -12px rgba(0, 0, 0, 0.9), 0 0 22px -6px rgba(var(--tile-rgb), 0.38);
+        }
+        /* Cyber Glitch & Rainbow Neon Überschrift */
+        @keyframes rainbowNeonFlow {
+            0% {
+                background-position: 0% 50%;
+                filter: drop-shadow(0 0 10px rgba(255, 0, 128, 0.78)) drop-shadow(0 0 24px rgba(0, 240, 255, 0.58));
+            }
+            33% {
+                background-position: 100% 50%;
+                filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.85)) drop-shadow(0 0 26px rgba(0, 255, 136, 0.6));
+            }
+            66% {
+                background-position: 200% 50%;
+                filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.85)) drop-shadow(0 0 26px rgba(192, 72, 255, 0.62));
+            }
+            100% {
+                background-position: 300% 50%;
+                filter: drop-shadow(0 0 10px rgba(255, 0, 128, 0.78)) drop-shadow(0 0 24px rgba(0, 240, 255, 0.58));
+            }
+        }
+
+        .glitch-title {
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(
+                90deg,
+                #FF0055,
+                #FF8800,
+                #FFEE00,
+                #00FF88,
+                #00F0FF,
+                #8A2BE2,
+                #FF007F,
+                #FF0055
+            );
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            animation: rainbowNeonFlow 5s linear infinite;
+        }
+        .glitch-title:hover::before,
+        .glitch-title:hover::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: none;
+            -webkit-background-clip: border-box;
+            background-clip: border-box;
+        }
+        .glitch-title:hover::before {
+            color: #00F0FF;
+            -webkit-text-fill-color: #00F0FF;
+            opacity: 0.78;
+            z-index: -1;
+            animation: glitchShift1 0.28s infinite linear alternate-reverse;
+        }
+        .glitch-title:hover::after {
+            color: #FF007F;
+            -webkit-text-fill-color: #FF007F;
+            opacity: 0.78;
+            z-index: -2;
+            animation: glitchShift2 0.28s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitchShift1 {
+            0% { transform: translate(-2px, -1px); }
+            100% { transform: translate(2px, 1px); }
+        }
+        @keyframes glitchShift2 {
+            0% { transform: translate(2px, 1px); }
+            100% { transform: translate(-2px, -1px); }
+        }
+
+        @keyframes cyberSpawn {
+            from { opacity: 0; transform: translateY(14px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-cyber-spawn {
+            animation: cyberSpawn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom Inputs & Buttons */
+        .cyber-input {
+            background: rgba(4, 7, 16, 0.78);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .cyber-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.18);
+        }
+
+        .cyber-btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #03050A;
+            font-weight: 700;
+            box-shadow: 0 0 22px rgba(var(--primary-rgb), 0.38);
+            transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+        .cyber-btn-primary:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+            box-shadow: 0 0 30px rgba(var(--primary-rgb), 0.6);
+        }
+        .cyber-btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .cyber-btn-ghost {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            transition: all 0.18s ease;
+        }
+        .cyber-btn-ghost:hover {
+            border-color: var(--primary);
+            background: rgba(var(--primary-rgb), 0.12);
+            color: var(--primary);
+        }
+
+        /* Vorschau-Modus blendet alle Editor-Elemente aus */
+        body.is-preview .editor-only {
+            display: none !important;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
-<body data-theme="midnight" class="min-h-screen flex flex-col justify-between antialiased">
-    <div class="page-ambient"></div>
-    <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-20 flex-1">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            <aside class="lg:col-span-4 lg:sticky lg:top-12">
-                <div class="bento-tile p-6 sm:p-7">
-                    <div class="flex items-start justify-between gap-4 mb-5">
-                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-[22px] overflow-hidden flex items-center justify-center text-3xl sm:text-4xl font-extrabold border"
-                             style="background: var(--card-bg-subtle); border-color: var(--border-hairline);">
-                            <img src="data:image/jpeg;base64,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" alt="Apoeinhorn" class="w-full h-full object-cover">
-                        </div>
-                        
-                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border"
-                              style="background: var(--card-bg-subtle); border-color: var(--border-hairline);">
-                            <span class="relative flex h-2 w-2">
-                                <span class="status-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                            </span>
-                            <span>Offen für Projekte</span>
-                        </span>
-                    </div>
-                    <h1 class="text-2xl sm:text-[28px] font-extrabold leading-tight">Apoeinhorn</h1>
-                    <p class="text-xs sm:text-sm font-medium mt-1" style="color: var(--text-muted);">@Apoeinhorn• Digital Creator &amp;Web Designer</p>
-                    <p class="text-sm leading-relaxed mt-3" style="color: var(--text-secondary);">Ich baue digitale Produkte, teile Design-Ressourcen und nehme euch auf YouTube &amp; TikTok mit hinter die Kulissen.</p>
-                    <div class="mt-6 pt-4 border-t flex flex-wrap gap-2" style="border-color: var(--border-hairline);"><a href="https://www.tiktok.com/@apoeinhorn?_r=1&amp;_t=ZG-9CA5VJWYvpP" target="_blank" rel="noopener noreferrer" title="TikTok" class="w-10 h-10 rounded-2xl bento-pill flex items-center justify-center hover:scale-105 transition-transform"><svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a><a href="https://youtube.com/@apoeinhornki?si=4lZ5Nn_WxjQYJ8Ci" target="_blank" rel="noopener noreferrer" title="YouTube" class="w-10 h-10 rounded-2xl bento-pill flex items-center justify-center hover:scale-105 transition-transform"><svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram" class="w-10 h-10 rounded-2xl bento-pill flex items-center justify-center hover:scale-105 transition-transform"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="https://github.com" target="_blank" rel="noopener noreferrer" title="GitHub" class="w-10 h-10 rounded-2xl bento-pill flex items-center justify-center hover:scale-105 transition-transform"><svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div>
+<body data-theme="cyber-neon" data-card-fx="plasma-pulse" class="min-h-screen flex flex-col justify-between">
+    <canvas id="cyberCanvas"></canvas>
+    <canvas id="fxBurstCanvas"></canvas>
+    <div class="scanline-overlay"></div>
+    <div class="vignette-overlay"></div>
+    <main class="relative z-10 w-full max-w-[700px] mx-auto px-4 sm:px-6 pt-10 pb-16 flex-1 space-y-6">
+        <section class="hud-glass hud-brackets rounded-3xl p-6 sm:p-8 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono-hud font-bold uppercase tracking-wider mb-5 border border-white/15 bg-black/45" style="color: var(--primary);">
+                <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--primary); box-shadow: 0 0 10px var(--primary);"></span>
+                <span>ONLINE</span>
+            </div>
+            <div class="flex justify-center mb-5">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-[3px]" style="background: linear-gradient(135deg, var(--primary), var(--secondary)); box-shadow: 0 0 35px rgba(var(--primary-rgb), 0.4);">
+                    <div class="w-full h-full rounded-full overflow-hidden bg-[#060913] flex items-center justify-center"><span class="font-cyber text-2xl sm:text-3xl font-black" style="color: var(--primary);">A</span></div>
                 </div>
-            </aside>
-            <section class="lg:col-span-8">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                    
-                    <a href="https://apoeinhorn.github.io/Cyber-tycoon/" target="_blank" rel="noopener noreferrer"
-                       style="animation-delay: 0ms;"
-                       class="sm:col-span-2 animate-tile group bento-tile bento-link-tile p-5 sm:p-6 flex flex-col justify-between min-h-[168px] block">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105" style="background: rgba(99, 102, 241, 0.12); color: #6366F1;"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-                                <div>
-                                    <span class="text-[11px] font-bold uppercase tracking-wider block" style="color: var(--text-muted);">Website</span>
-                                    <span class="text-xs" style="color: var(--text-secondary);">apoeinhorn.github.io/Cyber-tycoon</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                
-                                <span class="w-9 h-9 rounded-full flex items-center justify-center border transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style="background: var(--card-bg-subtle); border-color: var(--border-hairline);">
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="mt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                            <div class="min-w-0">
-                                <h3 class="text-base sm:text-lg font-extrabold leading-snug">Cyber Tycoon</h3>
-                                
-                            </div>
-                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 self-start sm:self-end"
-                                  style="background: var(--card-bg-subtle); border: 1px solid var(--border-hairline);">
-                                <span>Öffnen</span>
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </span>
-                        </div>
-                    </a>
-                    <a href="https://apoeinhorn.github.io/Wildnis/" target="_blank" rel="noopener noreferrer"
-                       style="animation-delay: 40ms;"
-                       class="sm:col-span-2 animate-tile group bento-tile bento-link-tile p-5 sm:p-6 flex flex-col justify-between min-h-[168px] block">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105" style="background: rgba(99, 102, 241, 0.12); color: #6366F1;"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-                                <div>
-                                    <span class="text-[11px] font-bold uppercase tracking-wider block" style="color: var(--text-muted);">Website</span>
-                                    <span class="text-xs" style="color: var(--text-secondary);">apoeinhorn.github.io/Wildnis</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                
-                                <span class="w-9 h-9 rounded-full flex items-center justify-center border transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style="background: var(--card-bg-subtle); border-color: var(--border-hairline);">
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="mt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                            <div class="min-w-0">
-                                <h3 class="text-base sm:text-lg font-extrabold leading-snug">Wildnis</h3>
-                                
-                            </div>
-                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 self-start sm:self-end"
-                                  style="background: var(--card-bg-subtle); border: 1px solid var(--border-hairline);">
-                                <span>Öffnen</span>
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </span>
-                        </div>
-                    </a>
-                    <a href="https://apoeinhorn.github.io/Pokemon/" target="_blank" rel="noopener noreferrer"
-                       style="animation-delay: 80ms;"
-                       class="sm:col-span-2 animate-tile group bento-tile bento-link-tile p-5 sm:p-6 flex flex-col justify-between min-h-[168px] block">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105" style="background: rgba(99, 102, 241, 0.12); color: #6366F1;"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-                                <div>
-                                    <span class="text-[11px] font-bold uppercase tracking-wider block" style="color: var(--text-muted);">Website</span>
-                                    <span class="text-xs" style="color: var(--text-secondary);">apoeinhorn.github.io/Pokemon</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                
-                                <span class="w-9 h-9 rounded-full flex items-center justify-center border transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style="background: var(--card-bg-subtle); border-color: var(--border-hairline);">
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="mt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                            <div class="min-w-0">
-                                <h3 class="text-base sm:text-lg font-extrabold leading-snug">Pokémon</h3>
-                                
-                            </div>
-                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 self-start sm:self-end"
-                                  style="background: var(--card-bg-subtle); border: 1px solid var(--border-hairline);">
-                                <span>Öffnen</span>
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </span>
-                        </div>
-                    </a>
-                    <a href="https://apoeinhorn.github.io/Cat/" target="_blank" rel="noopener noreferrer"
-                       style="animation-delay: 120ms;"
-                       class="sm:col-span-2 animate-tile group bento-tile bento-link-tile p-5 sm:p-6 flex flex-col justify-between min-h-[168px] block">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105" style="background: rgba(99, 102, 241, 0.12); color: #6366F1;"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-                                <div>
-                                    <span class="text-[11px] font-bold uppercase tracking-wider block" style="color: var(--text-muted);">Website</span>
-                                    <span class="text-xs" style="color: var(--text-secondary);">apoeinhorn.github.io/Cat</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                
-                                <span class="w-9 h-9 rounded-full flex items-center justify-center border transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style="background: var(--card-bg-subtle); border-color: var(--border-hairline);">
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="mt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                            <div class="min-w-0">
-                                <h3 class="text-base sm:text-lg font-extrabold leading-snug">Cat</h3>
-                                
-                            </div>
-                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 self-start sm:self-end"
-                                  style="background: var(--card-bg-subtle); border: 1px solid var(--border-hairline);">
-                                <span>Öffnen</span>
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </span>
-                        </div>
-                    </a>
-                    <a href="https://www.tiktok.com/@apoeinhornki?_r=1&amp;_t=ZG-9CA5dA8TLg9" target="_blank" rel="noopener noreferrer"
-                       style="animation-delay: 160ms;"
-                       class="sm:col-span-2 animate-tile group bento-tile bento-link-tile p-5 sm:p-6 flex flex-col justify-between min-h-[168px] block">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105" style="background: rgba(0, 242, 254, 0.14); color: #00F2FE;"><svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></div>
-                                <div>
-                                    <span class="text-[11px] font-bold uppercase tracking-wider block" style="color: var(--text-muted);">TikTok</span>
-                                    <span class="text-xs" style="color: var(--text-secondary);">tiktok.com/@apoeinhornki?_r=1&amp;_t=ZG-9CA5dA8TLg9</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                
-                                <span class="w-9 h-9 rounded-full flex items-center justify-center border transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style="background: var(--card-bg-subtle); border-color: var(--border-hairline);">
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="mt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                            <div class="min-w-0">
-                                <h3 class="text-base sm:text-lg font-extrabold leading-snug">Apoeinhornki</h3>
-                                
-                            </div>
-                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 self-start sm:self-end"
-                                  style="background: var(--card-bg-subtle); border: 1px solid var(--border-hairline);">
-                                <span>Folgen</span>
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </span>
-                        </div>
-                    </a>
-                    <a href="https://www.tiktok.com/@apoeinhorn?_r=1&amp;_t=ZG-9CA5b3SAw5v" target="_blank" rel="noopener noreferrer"
-                       style="animation-delay: 200ms;"
-                       class="sm:col-span-2 animate-tile group bento-tile bento-link-tile p-5 sm:p-6 flex flex-col justify-between min-h-[168px] block">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105" style="background: rgba(0, 242, 254, 0.14); color: #00F2FE;"><svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></div>
-                                <div>
-                                    <span class="text-[11px] font-bold uppercase tracking-wider block" style="color: var(--text-muted);">TikTok</span>
-                                    <span class="text-xs" style="color: var(--text-secondary);">tiktok.com/@apoeinhorn?_r=1&amp;_t=ZG-9CA5b3SAw5v</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                
-                                <span class="w-9 h-9 rounded-full flex items-center justify-center border transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style="background: var(--card-bg-subtle); border-color: var(--border-hairline);">
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="mt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                            <div class="min-w-0">
-                                <h3 class="text-base sm:text-lg font-extrabold leading-snug">Apoeinhorn</h3>
-                                
-                            </div>
-                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 self-start sm:self-end"
-                                  style="background: var(--card-bg-subtle); border: 1px solid var(--border-hairline);">
-                                <span>Folgen</span>
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </span>
-                        </div>
-                    </a>
-                    <a href="https://youtube.com/@apoeinhornki?si=4lZ5Nn_WxjQYJ8Ci" target="_blank" rel="noopener noreferrer"
-                       style="animation-delay: 240ms;"
-                       class="sm:col-span-2 animate-tile group bento-tile bento-link-tile p-5 sm:p-6 flex flex-col justify-between min-h-[168px] block">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105" style="background: rgba(255, 0, 0, 0.12); color: #FF0000;"><svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
-                                <div>
-                                    <span class="text-[11px] font-bold uppercase tracking-wider block" style="color: var(--text-muted);">YouTube</span>
-                                    <span class="text-xs" style="color: var(--text-secondary);">youtube.com/@apoeinhornki?si=4lZ5Nn_WxjQYJ8Ci</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                
-                                <span class="w-9 h-9 rounded-full flex items-center justify-center border transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style="background: var(--card-bg-subtle); border-color: var(--border-hairline);">
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="mt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                            <div class="min-w-0">
-                                <h3 class="text-base sm:text-lg font-extrabold leading-snug">Apoeinhornki</h3>
-                                
-                            </div>
-                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 self-start sm:self-end"
-                                  style="background: var(--card-bg-subtle); border: 1px solid var(--border-hairline);">
-                                <span>Kanal ansehen</span>
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </span>
-                        </div>
-                    </a>
-                </div>
-            </section>
-        </div>
+            </div>
+            <h1 class="glitch-title font-cyber text-2xl sm:text-4xl font-black tracking-wider uppercase" data-text="Apoeinhorn">Apoeinhorn</h1>
+            <p class="text-sm sm:text-base max-w-lg mx-auto mt-3 leading-relaxed" style="color: var(--text-muted);">Game Developer &amp; Digital Web Creator. Hier findest du alle meine Spiele, Videos, Discord-Community und exklusiven Projekte.</p>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mt-6"><a href="https://www.tiktok.com/@apoeinhorn?_r=1&amp;_t=ZG-9CCYhQUCaVF" target="_blank" rel="noopener noreferrer" title="TikTok" class="w-10 h-10 rounded-full hud-glass flex items-center justify-center transition-transform hover:-translate-y-1 hover:scale-110" style="color: #00F2FE;"><svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a><a href="https://youtube.com/@apoeinhornki?si=mRMs-UD39sLYwxkO" target="_blank" rel="noopener noreferrer" title="YouTube" class="w-10 h-10 rounded-full hud-glass flex items-center justify-center transition-transform hover:-translate-y-1 hover:scale-110" style="color: #FF0033;"><svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://discord.gg/U7wXz89B" target="_blank" rel="noopener noreferrer" title="Discord" class="w-10 h-10 rounded-full hud-glass flex items-center justify-center transition-transform hover:-translate-y-1 hover:scale-110" style="color: #5865F2;"><svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg></a></div>
+        </section>
+        <section class="space-y-4">
+<a href="https://discord.gg/U7wXz89B" target="_blank" rel="noopener noreferrer" onclick="if(window.spawnTileFxBurst)window.spawnTileFxBurst(event.clientX,event.clientY,'#5865F2')" style="--tile-color: #5865F2; --tile-rgb: 88, 101, 242; animation-delay: 0ms;" class="animate-cyber-spawn holo-card hud-glass hud-brackets block rounded-3xl overflow-hidden group"><div class="tile-energy-border"></div><div class="tile-laser-spot"></div><div class="holo-foil"></div><div class="tile-glint-sweep"></div><div class="relative z-10 p-5 sm:p-6 flex items-center justify-between gap-4"><div class="flex items-start gap-4 min-w-0"><div class="tile-icon-3d w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border border-white/15 bg-black/50" style="color: #5865F2; box-shadow: 0 0 20px #5865F233;"><svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg></div><div class="min-w-0"><div class="flex flex-wrap items-center gap-2 mb-1"><span class="font-mono-hud text-[10px] uppercase tracking-wider" style="color: #5865F2;">HOLO FEATURE // Discord</span></div><h3 class="font-cyber text-base sm:text-lg font-bold leading-snug group-hover:text-white transition">Apoeinhorn</h3></div></div><div class="w-10 h-10 rounded-full border border-white/15 bg-black/45 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" style="color: #5865F2;"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div></div></a><a href="https://www.tiktok.com/@apoeinhornki?_r=1&amp;_t=ZG-9CCZKejpspt" target="_blank" rel="noopener noreferrer" onclick="if(window.spawnTileFxBurst)window.spawnTileFxBurst(event.clientX,event.clientY,'#00F2FE')" style="--tile-color: #00F2FE; --tile-rgb: 0, 242, 254; animation-delay: 45ms;" class="animate-cyber-spawn holo-card hud-glass hud-brackets block rounded-3xl overflow-hidden group"><div class="tile-energy-border"></div><div class="tile-laser-spot"></div><div class="holo-foil"></div><div class="tile-glint-sweep"></div><div class="relative z-10 p-5 sm:p-6 flex items-center justify-between gap-4"><div class="flex items-start gap-4 min-w-0"><div class="tile-icon-3d w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border border-white/15 bg-black/50" style="color: #00F2FE; box-shadow: 0 0 20px #00F2FE33;"><svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></div><div class="min-w-0"><div class="flex flex-wrap items-center gap-2 mb-1"><span class="font-mono-hud text-[10px] uppercase tracking-wider" style="color: #00F2FE;">HOLO FEATURE // TikTok</span></div><h3 class="font-cyber text-base sm:text-lg font-bold leading-snug group-hover:text-white transition">Apoeinhornki</h3><p class="text-xs sm:text-sm mt-1 leading-relaxed" style="color: var(--text-muted);">Schaut gerne vorbei</p></div></div><div class="w-10 h-10 rounded-full border border-white/15 bg-black/45 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" style="color: #00F2FE;"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div></div></a><a href="https://www.tiktok.com/@apoeinhorn?_r=1&amp;_t=ZG-9CCZ3U3I0T1" target="_blank" rel="noopener noreferrer" onclick="if(window.spawnTileFxBurst)window.spawnTileFxBurst(event.clientX,event.clientY,'#00F2FE')" style="--tile-color: #00F2FE; --tile-rgb: 0, 242, 254; animation-delay: 90ms;" class="animate-cyber-spawn holo-card hud-glass hud-brackets block rounded-3xl overflow-hidden group"><div class="tile-energy-border"></div><div class="tile-laser-spot"></div><div class="holo-foil"></div><div class="tile-glint-sweep"></div><div class="relative z-10 p-5 sm:p-6 flex items-center justify-between gap-4"><div class="flex items-start gap-4 min-w-0"><div class="tile-icon-3d w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border border-white/15 bg-black/50" style="color: #00F2FE; box-shadow: 0 0 20px #00F2FE33;"><svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></div><div class="min-w-0"><div class="flex flex-wrap items-center gap-2 mb-1"><span class="font-mono-hud text-[10px] uppercase tracking-wider" style="color: #00F2FE;">HOLO FEATURE // TikTok</span></div><h3 class="font-cyber text-base sm:text-lg font-bold leading-snug group-hover:text-white transition">Apoeinhorn</h3><p class="text-xs sm:text-sm mt-1 leading-relaxed" style="color: var(--text-muted);">Schaut gerne vorbei</p></div></div><div class="w-10 h-10 rounded-full border border-white/15 bg-black/45 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" style="color: #00F2FE;"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div></div></a><a href="https://apoeinhorn.github.io/Cat/" target="_blank" rel="noopener noreferrer" onclick="if(window.spawnTileFxBurst)window.spawnTileFxBurst(event.clientX,event.clientY,'#00F0FF')" style="--tile-color: #00F0FF; --tile-rgb: 0, 240, 255; animation-delay: 135ms;" class="animate-cyber-spawn holo-card hud-glass hud-brackets block rounded-3xl overflow-hidden group"><div class="tile-energy-border"></div><div class="tile-laser-spot"></div><div class="holo-foil"></div><div class="tile-glint-sweep"></div><div class="relative z-10 p-5 sm:p-6 flex items-center justify-between gap-4"><div class="flex items-start gap-4 min-w-0"><div class="tile-icon-3d w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border border-white/15 bg-black/50" style="color: #00F0FF; box-shadow: 0 0 20px #00F0FF33;"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div class="min-w-0"><div class="flex flex-wrap items-center gap-2 mb-1"><span class="font-mono-hud text-[10px] uppercase tracking-wider" style="color: #00F0FF;">HOLO FEATURE // Website</span></div><h3 class="font-cyber text-base sm:text-lg font-bold leading-snug group-hover:text-white transition">CAT</h3><p class="text-xs sm:text-sm mt-1 leading-relaxed" style="color: var(--text-muted);">Baue dir dein Katzen Imperium auf und erreiche das Ende</p></div></div><div class="w-10 h-10 rounded-full border border-white/15 bg-black/45 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" style="color: #00F0FF;"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div></div></a><a href="https://apoeinhorn.github.io/Pokemon/" target="_blank" rel="noopener noreferrer" onclick="if(window.spawnTileFxBurst)window.spawnTileFxBurst(event.clientX,event.clientY,'#00F0FF')" style="--tile-color: #00F0FF; --tile-rgb: 0, 240, 255; animation-delay: 180ms;" class="animate-cyber-spawn holo-card hud-glass hud-brackets block rounded-3xl overflow-hidden group"><div class="tile-energy-border"></div><div class="tile-laser-spot"></div><div class="holo-foil"></div><div class="tile-glint-sweep"></div><div class="relative z-10 p-5 sm:p-6 flex items-center justify-between gap-4"><div class="flex items-start gap-4 min-w-0"><div class="tile-icon-3d w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border border-white/15 bg-black/50" style="color: #00F0FF; box-shadow: 0 0 20px #00F0FF33;"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div class="min-w-0"><div class="flex flex-wrap items-center gap-2 mb-1"><span class="font-mono-hud text-[10px] uppercase tracking-wider" style="color: #00F0FF;">HOLO FEATURE // Website</span></div><h3 class="font-cyber text-base sm:text-lg font-bold leading-snug group-hover:text-white transition">Pokémon</h3><p class="text-xs sm:text-sm mt-1 leading-relaxed" style="color: var(--text-muted);">Schnapp sie dir alle</p></div></div><div class="w-10 h-10 rounded-full border border-white/15 bg-black/45 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" style="color: #00F0FF;"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div></div></a><a href="https://apoeinhorn.github.io/Wildnis/" target="_blank" rel="noopener noreferrer" onclick="if(window.spawnTileFxBurst)window.spawnTileFxBurst(event.clientX,event.clientY,'#00F0FF')" style="--tile-color: #00F0FF; --tile-rgb: 0, 240, 255; animation-delay: 225ms;" class="animate-cyber-spawn holo-card hud-glass hud-brackets block rounded-3xl overflow-hidden group"><div class="tile-energy-border"></div><div class="tile-laser-spot"></div><div class="holo-foil"></div><div class="tile-glint-sweep"></div><div class="relative z-10 p-5 sm:p-6 flex items-center justify-between gap-4"><div class="flex items-start gap-4 min-w-0"><div class="tile-icon-3d w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border border-white/15 bg-black/50" style="color: #00F0FF; box-shadow: 0 0 20px #00F0FF33;"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div class="min-w-0"><div class="flex flex-wrap items-center gap-2 mb-1"><span class="font-mono-hud text-[10px] uppercase tracking-wider" style="color: #00F0FF;">HOLO FEATURE // Website</span></div><h3 class="font-cyber text-base sm:text-lg font-bold leading-snug group-hover:text-white transition">Wildnis</h3><p class="text-xs sm:text-sm mt-1 leading-relaxed" style="color: var(--text-muted);">Teilt euch mit allen eine Welt und baut euch was gemeinsam auf</p></div></div><div class="w-10 h-10 rounded-full border border-white/15 bg-black/45 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" style="color: #00F0FF;"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div></div></a><a href="https://apoeinhorn.github.io/Cyber-tycoon/" target="_blank" rel="noopener noreferrer" onclick="if(window.spawnTileFxBurst)window.spawnTileFxBurst(event.clientX,event.clientY,'#00F0FF')" style="--tile-color: #00F0FF; --tile-rgb: 0, 240, 255; animation-delay: 270ms;" class="animate-cyber-spawn holo-card hud-glass hud-brackets block rounded-3xl overflow-hidden group"><div class="tile-energy-border"></div><div class="tile-laser-spot"></div><div class="holo-foil"></div><div class="tile-glint-sweep"></div><div class="relative z-10 p-5 sm:p-6 flex items-center justify-between gap-4"><div class="flex items-start gap-4 min-w-0"><div class="tile-icon-3d w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border border-white/15 bg-black/50" style="color: #00F0FF; box-shadow: 0 0 20px #00F0FF33;"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div class="min-w-0"><div class="flex flex-wrap items-center gap-2 mb-1"><span class="font-mono-hud text-[10px] uppercase tracking-wider" style="color: #00F0FF;">HOLO FEATURE // Website</span></div><h3 class="font-cyber text-base sm:text-lg font-bold leading-snug group-hover:text-white transition">Cyber Tycoon</h3><p class="text-xs sm:text-sm mt-1 leading-relaxed" style="color: var(--text-muted);">Steige in der Welt Rangliste auf und unterhalte dich im World Chat mit anderen</p></div></div><div class="w-10 h-10 rounded-full border border-white/15 bg-black/45 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" style="color: #00F0FF;"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div></div></a>
+        </section>
     </main>
-    <footer class="w-full py-6 border-t text-center text-xs" style="border-color: var(--border-hairline); color: var(--text-muted);">
-        <span>© 2026 Apoeinhorn</span>
+    <footer class="relative z-10 text-center pb-8 px-4">
+        <span class="font-mono-hud text-[11px] opacity-60">3D CREATOR PORTAL // Apoeinhorn</span>
     </footer>
+    <script>function copyTextExport(text, btn, ev) {  if (window.spawnTileFxBurst && ev) { window.spawnTileFxBurst(ev.clientX, ev.clientY, getComputedStyle(document.body).getPropertyValue("--primary").trim()); }  var ta = document.createElement("textarea");  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";  document.body.appendChild(ta); ta.select();  try { document.execCommand("copy"); } catch (e) {}  document.body.removeChild(ta);  var lbl = btn.querySelector(".copy-label");  if (lbl) { lbl.textContent = "KOPIERT ✓"; setTimeout(function() { lbl.textContent = "KOPIEREN"; }, 1800); }}document.querySelectorAll(".holo-card").forEach(function(card) {  card.addEventListener("pointermove", function(e) {    if (e.pointerType === "touch") return;    var rect = card.getBoundingClientRect();    var x = e.clientX - rect.left;    var y = e.clientY - rect.top;    var rx = ((y - rect.height / 2) / (rect.height / 2)) * -7;    var ry = ((x - rect.width / 2) / (rect.width / 2)) * 7;    card.style.setProperty("--rx", rx.toFixed(2) + "deg");    card.style.setProperty("--ry", ry.toFixed(2) + "deg");    card.style.setProperty("--mx", ((x / rect.width) * 100).toFixed(1) + "%");    card.style.setProperty("--my", ((y / rect.height) * 100).toFixed(1) + "%");    card.style.setProperty("--holo-opacity", "1");  });  card.addEventListener("pointerleave", function() {    card.style.setProperty("--rx", "0deg");    card.style.setProperty("--ry", "0deg");    card.style.setProperty("--holo-opacity", "0");  });});</script>
+    <script>
+        (function () {
+            const canvas = document.getElementById('cyberCanvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            const fxCanvas = document.getElementById('fxBurstCanvas');
+            const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
+
+            let width = 0;
+            let height = 0;
+            let dpr = 1;
+            let pointerX = 0;
+            let pointerY = 0;
+            let targetPointerX = 0;
+            let targetPointerY = 0;
+            let gridScroll = 0;
+
+            const particles = [];
+            const shapes = [];
+            const shockwaves = [];
+            const burstParticles = [];
+            const burstRings = [];
+
+            function resizeCanvases() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                if (canvas && ctx) {
+                    canvas.width = Math.floor(width * dpr);
+                    canvas.height = Math.floor(height * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+                if (fxCanvas && fxCtx) {
+                    fxCanvas.width = Math.floor(width * dpr);
+                    fxCanvas.height = Math.floor(height * dpr);
+                    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+            }
+
+            function getThemeColors() {
+                const styles = getComputedStyle(document.body);
+                return {
+                    primary: (styles.getPropertyValue('--primary') || '#00F0FF').trim(),
+                    secondary: (styles.getPropertyValue('--secondary') || '#FF007F').trim(),
+                    grid: (styles.getPropertyValue('--grid-color') || 'rgba(0,240,255,0.22)').trim()
+                };
+            }
+
+            function initSceneEntities() {
+                particles.length = 0;
+                shapes.length = 0;
+                const pCount = width < 640 ? 48 : 88;
+                for (let i = 0; i < pCount; i++) {
+                    particles.push({
+                        x: (Math.random() - 0.5) * width * 1.6,
+                        y: (Math.random() - 0.5) * height * 1.6,
+                        z: Math.random() * 900 + 100,
+                        size: Math.random() * 2.2 + 0.8,
+                        alt: Math.random() > 0.72
+                    });
+                }
+
+                const shapeCount = width < 640 ? 5 : 8;
+                for (let i = 0; i < shapeCount; i++) {
+                    shapes.push({
+                        x: (Math.random() - 0.5) * width * 0.85,
+                        y: (Math.random() - 0.5) * height * 0.65,
+                        radius: Math.random() * 26 + 18,
+                        rotX: Math.random() * Math.PI * 2,
+                        rotY: Math.random() * Math.PI * 2,
+                        speedX: (Math.random() - 0.5) * 0.012,
+                        speedY: (Math.random() - 0.5) * 0.014,
+                        floatOffset: Math.random() * Math.PI * 2,
+                        alt: i % 2 === 1
+                    });
+                }
+            }
+
+            function drawPerspectiveGrid(colors) {
+                if (!ctx) return;
+                const horizonY = height * 0.56 + pointerY * 22;
+                const bottomY = height + 40;
+                const vanishX = width * 0.5 + pointerX * 55;
+
+                ctx.save();
+                const grad = ctx.createLinearGradient(0, horizonY, 0, bottomY);
+                grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+                grad.addColorStop(0.25, colors.grid);
+                grad.addColorStop(1, colors.primary);
+
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 1.15;
+
+                const verticalLines = 18;
+                for (let i = -verticalLines; i <= verticalLines; i++) {
+                    const spread = (i / verticalLines) * width * 1.45;
+                    ctx.beginPath();
+                    ctx.moveTo(vanishX + spread * 0.08, horizonY);
+                    ctx.lineTo(vanishX + spread, bottomY);
+                    ctx.stroke();
+                }
+
+                gridScroll = (gridScroll + 0.012) % 1;
+                const rows = 14;
+                for (let r = 0; r < rows; r++) {
+                    const t = (r + gridScroll) / rows;
+                    const eased = Math.pow(t, 2.25);
+                    const y = horizonY + eased * (bottomY - horizonY);
+                    ctx.globalAlpha = Math.min(0.65, eased * 0.85);
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(width, y);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            function drawOctahedron(shape, colors, time) {
+                if (!ctx) return;
+                shape.rotX += shape.speedX;
+                shape.rotY += shape.speedY;
+
+                const cx = width * 0.5 + shape.x + pointerX * 32;
+                const cy = height * 0.46 + shape.y + Math.sin(time * 0.0012 + shape.floatOffset) * 14 + pointerY * 24;
+                const r = shape.radius;
+
+                const rawVerts = [
+                    [0, -r, 0],
+                    [r, 0, 0],
+                    [0, 0, r],
+                    [-r, 0, 0],
+                    [0, 0, -r],
+                    [0, r, 0]
+                ];
+
+                const edges = [
+                    [0, 1], [0, 2], [0, 3], [0, 4],
+                    [5, 1], [5, 2], [5, 3], [5, 4],
+                    [1, 2], [2, 3], [3, 4], [4, 1]
+                ];
+
+                const cosY = Math.cos(shape.rotY);
+                const sinY = Math.sin(shape.rotY);
+                const cosX = Math.cos(shape.rotX);
+                const sinX = Math.sin(shape.rotX);
+
+                const projected = rawVerts.map(function (v) {
+                    const x1 = v[0] * cosY - v[2] * sinY;
+                    const z1 = v[2] * cosY + v[0] * sinY;
+                    const y2 = v[1] * cosX - z1 * sinX;
+                    const z2 = z1 * cosX + v[1] * sinX;
+                    const scale = 260 / (260 + z2);
+                    return [cx + x1 * scale, cy + y2 * scale];
+                });
+
+                ctx.save();
+                ctx.strokeStyle = shape.alt ? colors.secondary : colors.primary;
+                ctx.globalAlpha = 0.28;
+                ctx.lineWidth = 1.25;
+                ctx.beginPath();
+                edges.forEach(function (e) {
+                    ctx.moveTo(projected[e[0]][0], projected[e[0]][1]);
+                    ctx.lineTo(projected[e[1]][0], projected[e[1]][1]);
+                });
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            function drawParticles(colors) {
+                if (!ctx) return;
+                const cx = width * 0.5 + pointerX * 40;
+                const cy = height * 0.45 + pointerY * 30;
+
+                ctx.save();
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.z -= 2.1;
+                    if (p.z <= 20) {
+                        p.z = 980;
+                        p.x = (Math.random() - 0.5) * width * 1.6;
+                        p.y = (Math.random() - 0.5) * height * 1.6;
+                    }
+                    const scale = 320 / p.z;
+                    const sx = cx + p.x * scale;
+                    const sy = cy + p.y * scale;
+                    if (sx < -20 || sx > width + 20 || sy < -20 || sy > height + 20) continue;
+
+                    ctx.fillStyle = p.alt ? colors.secondary : colors.primary;
+                    ctx.globalAlpha = Math.min(0.85, (1 - p.z / 1000) * 0.9);
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, Math.max(0.7, p.size * scale * 0.75), 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            function drawShockwaves(colors) {
+                if (!ctx) return;
+                for (let i = shockwaves.length - 1; i >= 0; i--) {
+                    const w = shockwaves[i];
+                    w.radius += 7.5;
+                    w.alpha *= 0.94;
+                    if (w.alpha < 0.02) {
+                        shockwaves.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.strokeStyle = colors.primary;
+                    ctx.globalAlpha = w.alpha;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(w.x, w.y, w.radius, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            }
+
+            function renderFxBursts() {
+                if (!fxCtx) return;
+                fxCtx.clearRect(0, 0, width, height);
+
+                for (let i = burstRings.length - 1; i >= 0; i--) {
+                    const ring = burstRings[i];
+                    ring.r += ring.speed;
+                    ring.alpha *= 0.91;
+                    if (ring.alpha < 0.02) {
+                        burstRings.splice(i, 1);
+                        continue;
+                    }
+                    fxCtx.save();
+                    fxCtx.strokeStyle = ring.color;
+                    fxCtx.globalAlpha = ring.alpha;
+                    fxCtx.lineWidth = ring.lineWidth;
+                    fxCtx.shadowColor = ring.color;
+                    fxCtx.shadowBlur = 14;
+                    fxCtx.beginPath();
+                    fxCtx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2);
+                    fxCtx.stroke();
+                    fxCtx.restore();
+                }
+
+                for (let i = burstParticles.length - 1; i >= 0; i--) {
+                    const bp = burstParticles[i];
+                    bp.x += bp.vx;
+                    bp.y += bp.vy;
+                    bp.vx *= 0.94;
+                    bp.vy *= 0.94;
+                    bp.vy += 0.08;
+                    bp.alpha *= 0.92;
+                    if (bp.alpha < 0.02) {
+                        burstParticles.splice(i, 1);
+                        continue;
+                    }
+                    fxCtx.save();
+                    fxCtx.fillStyle = bp.color;
+                    fxCtx.globalAlpha = bp.alpha;
+                    fxCtx.shadowColor = bp.color;
+                    fxCtx.shadowBlur = 10;
+                    fxCtx.beginPath();
+                    fxCtx.arc(bp.x, bp.y, bp.size, 0, Math.PI * 2);
+                    fxCtx.fill();
+                    fxCtx.restore();
+                }
+            }
+
+            window.spawnTileFxBurst = function (x, y, color) {
+                const c = color || getThemeColors().primary;
+                burstRings.push({ x: x, y: y, r: 8, speed: 7.5, alpha: 0.95, lineWidth: 2.6, color: c });
+                burstRings.push({ x: x, y: y, r: 2, speed: 4.5, alpha: 0.75, lineWidth: 1.5, color: '#FFFFFF' });
+                for (let i = 0; i < 24; i++) {
+                    const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.35;
+                    const speed = 2.6 + Math.random() * 5.8;
+                    burstParticles.push({
+                        x: x,
+                        y: y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        size: 1.8 + Math.random() * 2.5,
+                        alpha: 1,
+                        color: i % 4 === 0 ? '#FFFFFF' : c
+                    });
+                }
+            };
+
+            function animate(time) {
+                pointerX += (targetPointerX - pointerX) * 0.06;
+                pointerY += (targetPointerY - pointerY) * 0.06;
+
+                if (ctx) {
+                    ctx.clearRect(0, 0, width, height);
+                    const colors = getThemeColors();
+                    drawPerspectiveGrid(colors);
+                    drawParticles(colors);
+                    for (let i = 0; i < shapes.length; i++) {
+                        drawOctahedron(shapes[i], colors, time || 0);
+                    }
+                    drawShockwaves(colors);
+                }
+
+                renderFxBursts();
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('pointermove', function (e) {
+                if (!width || !height) return;
+                targetPointerX = (e.clientX / width - 0.5) * 2;
+                targetPointerY = (e.clientY / height - 0.5) * 2;
+            }, { passive: true });
+
+            window.addEventListener('pointerdown', function (e) {
+                shockwaves.push({ x: e.clientX, y: e.clientY, radius: 6, alpha: 0.65 });
+            }, { passive: true });
+
+            window.addEventListener('resize', function () {
+                resizeCanvases();
+                initSceneEntities();
+            });
+
+            resizeCanvases();
+            initSceneEntities();
+            requestAnimationFrame(animate);
+        })();
+    </script>
 </body>
 </html>
